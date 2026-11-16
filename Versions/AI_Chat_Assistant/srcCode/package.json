@@ -5,7 +5,8 @@
     "main": "server.js",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
-        "start": "nodemon server.js"
+        "start": "node server.js",
+        "dev": "nodemon server.js"
     },
     "keywords": [
         "AI",
@@ -15,14 +16,16 @@
         "AI Chat",
         "Chatbot",
         "Chat Bot",
-		"Llama"
+        "Llama"
     ],
     "author": "Gautam Batta",
     "license": "ISC",
     "dependencies": {
         "cors": "^2.8.5",
         "dotenv": "^16.5.0",
-        "express": "^5.1.0",
-        "nodemon": "^3.1.10"
+        "express": "^5.1.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.14"
     }
 }
