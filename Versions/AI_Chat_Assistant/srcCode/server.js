@@ -115,6 +115,7 @@ app.route("/api").post(async (req, res) => {
       model: aiModel,
       messages: allMessages,
       stream: true,
+      think: true,
       systemPrompt: sysMsg,
       webAccess: webSearch,
       max_tokens: tokens,

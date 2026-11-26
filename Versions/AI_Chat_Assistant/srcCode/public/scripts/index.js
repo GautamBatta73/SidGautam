@@ -305,7 +305,11 @@ async function sendConvo(AIRes, data) {
 		}
 	}	
 	sendBtn.delAttr('disabled');
-	AIRes.setText(`${marked.parse(getText(AIRes))}`, true);
+	const { thoughts, cleanedText } = parseThink(getText(AIRes));
+	AIRes.setText(`${marked.parse(cleanedText)}`, true);
+	let thinkEl = document.createElement("think");
+	thinkEl.setText(thoughts);
+	AIRes.prepend(thinkEl);
 	localStorage.setItem("chat", getText(chatBox, true));
 }
 
@@ -371,7 +375,6 @@ function parseThink(text) {
 	let thoughts = thinkMatches.map(match => match[1].trim()).join("\n");
 	const cleanedText = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 
-	thoughts = `<think>${thoughts}</think>`;
 	return { thoughts, cleanedText };
 }
 
