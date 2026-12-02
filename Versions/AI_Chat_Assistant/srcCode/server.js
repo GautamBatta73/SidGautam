@@ -146,6 +146,12 @@ app.route("/api").post(async (req, res) => {
         const lines = chunk.split('\n\n');
         for (const line of lines) {
           res.write(`${line}\n\n`);
+
+          if (line.startsWith('data: ')) {
+            const jsonStr = line.replace('data: ', '');
+            const parsed = JSON.parse(jsonStr);
+            answer += parsed?.text ?? "";
+          }
         }
       } catch (e) {
         throw new Error("Invalid response format or undefined answer.");
